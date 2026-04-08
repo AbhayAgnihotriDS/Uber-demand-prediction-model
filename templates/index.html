@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Uber AI Predictor</title>
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== BACKGROUND ===== */
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    width: 350px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    text-align: center;
+    color: white;
+}
+
+/* ===== TITLE ===== */
+h1 {
+    margin-bottom: 20px;
+}
+
+/* ===== INPUT ===== */
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    margin-top: 5px;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0072ff;
+    transform: scale(1.05);
+}
+
+/* ===== RESULT ===== */
+.result-box {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🚗 Uber AI Predictor</h1>
+
+    <form id="predictForm">
+
+        <div class="input-group">
+            <label>Day</label>
+            <input type="number" name="day" required>
+        </div>
+
+        <div class="input-group">
+            <label>Month</label>
+            <input type="number" name="month" required>
+        </div>
+
+        <div class="input-group">
+            <label>Active Vehicles</label>
+            <input type="number" name="active_vehicles" required>
+        </div>
+
+        <div class="input-group">
+            <label>Is Holiday (0 or 1)</label>
+            <input type="number" name="is_holiday" required>
+        </div>
+
+        <button type="submit">Predict 🚀</button>
+    </form>
+
+    <div id="result" class="result-box"></div>
+</div>
+
+<script>
+document.getElementById("predictForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let formData = new FormData(this);
+
+    fetch("/predict", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.prediction !== undefined) {
+            document.getElementById("result").innerHTML =
+                "Prediction: " + data.prediction;
+        } 
+        else {
+            document.getElementById("result").innerHTML =
+                "Error: " + data.error;
+        }
+    })
+    .catch(error => {
+        console.error(error);
+        document.getElementById("result").innerHTML = "Server Error!";
+    });
+});
+</script>
+
+</body>
+</html>
